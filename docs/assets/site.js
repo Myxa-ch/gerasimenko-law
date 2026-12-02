@@ -2,11 +2,13 @@
 
 const menuToggle = document.querySelector("#menu-toggle");
 const siteNav = document.querySelector("#site-nav");
-const desktop = window.matchMedia("(min-width: 1101px)");
+const practiceMenu = document.querySelector("#practice-menu");
+const desktop = window.matchMedia("(min-width: 1081px)");
 
 function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
   siteNav.dataset.open = String(open);
+  if (!open) practiceMenu.open = false;
 }
 
 menuToggle.addEventListener("click", () => {
@@ -20,10 +22,19 @@ siteNav.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !dialog.open && practiceMenu.open) {
+    practiceMenu.open = false;
+    practiceMenu.querySelector("summary").focus();
+    return;
+  }
   if (event.key === "Escape" && !dialog.open && menuToggle.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false);
     menuToggle.focus();
   }
+});
+
+document.addEventListener("click", (event) => {
+  if (practiceMenu.open && !practiceMenu.contains(event.target)) practiceMenu.open = false;
 });
 
 desktop.addEventListener("change", ({ matches }) => {
@@ -48,6 +59,7 @@ document.querySelectorAll("[data-consultation]").forEach((link) => {
 
     event.preventDefault();
     opener = link;
+    setMenuOpen(false);
     if (!topic.value && link.dataset.topic) topic.value = link.dataset.topic;
     dialog.showModal();
   });
