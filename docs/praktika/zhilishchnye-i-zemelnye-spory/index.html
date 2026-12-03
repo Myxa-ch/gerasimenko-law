@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Жилищные и земельные споры — демонстрация</title>
   <meta name="description" content="Права на жильё и землю, границы участков и разногласия по пользованию недвижимостью.">
@@ -15,37 +17,37 @@
 
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js')</script>
+  <script src="../../assets/boot.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script defer src="../../assets/site.js"></script>
 
 </head>
-<body>
+<body class="demo-site">
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true">ЮП</span><span>Юридическая практика</span></a>
+      <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i>Ю</i><i>П</i></span><span class="brand-name">Юридическая практика<small>Демонстрационная версия</small></span></a>
+      <a class="button header-book" href="../../kontakty/" data-consultation>Записаться</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
-        <span class="menu-icon" aria-hidden="true"></span> Меню
+        <span class="menu-icon" aria-hidden="true"></span><span>Меню</span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-        <div class="nav-links"><a href="../../#practice">Практика</a>
-<a href="../../#about">Об адвокате</a>
-<a href="../../#pricing">Стоимость</a>
-<a href="../../#contact">Контакты</a></div>
-        <div class="nav-actions">
-
-          <a class="button button-header" href="../../#contact" data-consultation>Окно консультации</a>
-        </div>
+        <div class="nav-links"><a href="../../">Главная</a><a href="../../ob-advokate/">Об адвокате</a><div class="nav-practice nav-practice-active">
+         <a href="../../praktika/">Практика</a>
+         <details id="practice-menu"><summary aria-label="Услуги практики"></summary>
+           <ul aria-label="Услуги практики"><li><a href="../../praktika/semejnye-spory/">Семейные споры</a></li><li><a href="../../praktika/nasledstvennye-spory/">Наследственные споры</a></li><li><a href="../../praktika/zhilishchnye-i-zemelnye-spory/" aria-current="page">Жилищные и земельные споры</a></li><li><a href="../../praktika/grazhdanskie-dela/">Гражданские дела</a></li><li><a href="../../praktika/arbitrazhnye-dela/">Арбитражные дела</a></li><li><a href="../../praktika/pomoshch-biznesu/">Юридическая помощь бизнесу</a></li><li><a href="../../praktika/yuridicheskie-dokumenty/">Составление юридических документов</a></li></ul>
+         </details></div><a href="../../stoimost/">Стоимость</a><a href="../../kontakty/">Контакты</a></div>
+        <div class="mobile-secondary"><a href="../../onlayn-konsultatsii/">Онлайн-консультации</a>
+<a href="../../voprosy/">Частые вопросы</a>
+<a href="../../podgotovka-k-konsultatsii/">Подготовка к консультации</a></div>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="subhero"><div class="container">
-      <nav class="breadcrumbs" aria-label="Путь к странице"><a href="../../">Главная</a><a href="../../#practice">Практика</a></nav>
-      <h1>Жилищные и земельные споры</h1><p>Спор о недвижимости может касаться права собственности, порядка пользования жильём или фактических границ участка. Для разбора ситуации нужны документы на объект и описание того, как именно возник конфликт.</p>
-      <a class="button button-gold" href="../../#contact" data-consultation data-topic="zhilishchnye-i-zemelnye-spory">Окно консультации</a>
-    </div></header>
+    <header class="page-heading"><div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><a href="../../praktika/">Практика</a><span aria-current="page">Жилищные и земельные споры</span></nav>
+    <h1>Жилищные и земельные споры</h1><p>Спор о недвижимости может касаться права собственности, порядка пользования жильём или фактических границ участка. Для разбора ситуации нужны документы на объект и описание того, как именно возник конфликт.</p><div class="page-actions"><a class="button button-dark" href="../../kontakty/" data-consultation data-topic="zhilishchnye-i-zemelnye-spory">Окно консультации</a></div>
+  </div></header>
     <div class="section"><div class="container editorial-grid service-layout">
       <div class="service-details">
         <section aria-labelledby="situations-title"><h2 id="situations-title">Когда стоит обратиться</h2><ul class="ruled-list"><li>Собственники не могут договориться о порядке пользования жильём.</li>
@@ -55,24 +57,23 @@
 <li>Защита имущественных интересов в спорах о недвижимости.</li>
 <li>Анализ документов, подготовка позиции и представительство в суде.</li></ul></section>
       </div>
-      <aside class="preparation" aria-labelledby="preparation-title"><h2 id="preparation-title">Что подготовить</h2>
+      <aside class="preparation" aria-labelledby="preparation-title"><h2 id="preparation-title">Как обратиться</h2>
+        <p class="body-copy">При записи кратко опишите ситуацию и укажите ближайшие сроки. К первой консультации подготовьте следующие материалы, если они у вас есть.</p>
         <ul class="ruled-list"><li>Выписки из ЕГРН и документы, на основании которых возникли права на объект.</li>
 <li>Планы, схемы, переписка и фотографии, если они показывают предмет разногласий.</li>
 <li>Претензии, ответы органов и судебные материалы, если они уже есть.</li></ul>
 
+        <p class="body-copy"><a class="text-link" href="../../podgotovka-k-konsultatsii/">Общий список документов</a></p>
       </aside>
     </div></div>
     <section class="section related" aria-labelledby="related-title"><div class="container">
       <h2 id="related-title">Другие направления</h2>
-      <ul class="related-list"><li><a href="../../praktika/semejnye-spory/">Семейные споры</a></li><li><a href="../../praktika/nasledstvennye-spory/">Наследственные споры</a></li><li><a href="../../praktika/grazhdanskie-dela/">Гражданские дела</a></li><li><a href="../../praktika/arbitrazhnye-dela/">Арбитражные дела</a></li><li><a href="../../praktika/pomoshch-biznesu/">Юридическая помощь бизнесу</a></li><li><a href="../../praktika/yuridicheskie-dokumenty/">Составление юридических документов</a></li></ul>
+      <ul class="related-list"><li><a href="../../praktika/nasledstvennye-spory/">Наследственные споры</a></li><li><a href="../../praktika/grazhdanskie-dela/">Гражданские дела</a></li></ul>
     </div></section></main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><a class="brand" href="../../"><span class="brand-icon" aria-hidden="true">ЮП</span><span>Юридическая практика</span></a></div>
-      <nav aria-label="Навигация в подвале"><a href="../../#practice">Практика</a>
-<a href="../../#about">Об адвокате</a>
-<a href="../../#pricing">Стоимость</a>
-<a href="../../#contact">Контакты</a></nav>
+      <div><a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i>Ю</i><i>П</i></span><span class="brand-name">Юридическая практика<small>Демонстрационная версия</small></span></a></div>
+      <nav aria-label="Навигация в подвале"><a href="../../ob-advokate/">Об адвокате</a><a href="../../praktika/">Практика</a><a href="../../stoimost/">Стоимость</a><a href="../../kontakty/">Контакты</a><a href="../../onlayn-konsultatsii/">Онлайн-консультации</a><a href="../../voprosy/">Частые вопросы</a><a href="../../podgotovka-k-konsultatsii/">Подготовка к консультации</a></nav>
 
     </div>
     <div class="container footer-legal">
@@ -86,7 +87,13 @@
         <h2 id="dialog-title">Демонстрация консультации</h2>
         <button type="button" class="close-dialog" data-close-dialog aria-label="Закрыть">×</button>
       </div>
-      <p class="dialog-help">В демонстрации доступен черновик. Он остаётся в вашем браузере.</p>
+      <p class="dialog-help">В демонстрации доступен локальный черновик обращения.</p>
+      <fieldset class="booking-formats"><legend>Формат консультации</legend>
+        <label><input type="radio" name="format" value="office" checked> В кабинете</label>
+        <label><input type="radio" name="format" value="online"> Дистанционно</label>
+      </fieldset>
+      <p class="field-help" data-booking-format aria-live="polite">Приём в кабинете по предварительной записи.</p>
+      <p class="booking-price"><strong>Первичная консультация</strong><span>По согласованию</span></p>
 
       <details class="draft-panel" id="draft-panel">
         <summary>Подготовить черновик обращения</summary>
