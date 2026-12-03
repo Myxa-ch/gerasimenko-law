@@ -50,7 +50,20 @@ const question = form.elements.namedItem("question");
 const result = document.querySelector("#draft-result");
 const output = document.querySelector("#draft-output");
 const status = document.querySelector("#draft-status");
+const formatNote = dialog.querySelector("[data-booking-format]");
+const formats = dialog.querySelector(".booking-formats");
 let opener;
+
+function selectedFormat() {
+  return formats.querySelector(":checked").value;
+}
+
+formats.addEventListener("change", () => {
+  formatNote.textContent = selectedFormat() === "online"
+    ? "Согласуйте время, часовой пояс и удобный формат разговора."
+    : "Приём в кабинете по предварительной записи.";
+  hideDraftResult();
+});
 
 document.querySelectorAll("[data-consultation]").forEach((link) => {
   link.addEventListener("click", (event) => {
@@ -62,6 +75,7 @@ document.querySelectorAll("[data-consultation]").forEach((link) => {
     setMenuOpen(false);
     if (!topic.value && link.dataset.topic) topic.value = link.dataset.topic;
     dialog.showModal();
+    formats.querySelector(":checked").focus();
   });
 });
 
@@ -78,11 +92,15 @@ dialog.addEventListener("close", () => {
   }
 });
 
-form.addEventListener("input", () => {
-  question.setCustomValidity("");
+function hideDraftResult() {
   output.value = "";
   result.hidden = true;
   status.textContent = "";
+}
+
+form.addEventListener("input", () => {
+  question.setCustomValidity("");
+  hideDraftResult();
 });
 
 form.addEventListener("submit", (event) => {
@@ -98,7 +116,8 @@ form.addEventListener("submit", (event) => {
   const title = output.dataset.title || "Черновик обращения";
   const topicLabel = output.dataset.topicLabel || "Тема";
   const questionLabel = output.dataset.questionLabel || "Описание вопроса";
-  output.value = `${title}\n\n${topicLabel}: ${topic.selectedOptions[0].label}\n\n${questionLabel}\n${message}\n`;
+  const format = selectedFormat() === "online" ? "Дистанционно" : "В кабинете";
+  output.value = `${title}\n\n${topicLabel}: ${topic.selectedOptions[0].label}\nФормат: ${format}\n\n${questionLabel}\n${message}\n`;
   status.textContent = "";
   result.hidden = false;
   output.focus();
@@ -135,13 +154,23 @@ document.querySelector("#copy-draft").addEventListener("click", async () => {
   }
 });
 
-document.querySelector("#reset-draft").addEventListener("click", () => {
+function clearDraft() {
   form.reset();
   question.setCustomValidity("");
-  output.value = "";
-  result.hidden = true;
+  hideDraftResult();
+}
+
+document.querySelector("#reset-draft").addEventListener("click", () => {
+  clearDraft();
   status.textContent = status.dataset.resetMessage || "Черновик очищен.";
   topic.focus();
 });
 
+window.addEventListener("pagehide", clearDraft);
+
 menuToggle.hidden = false;
+const printChecklist = document.querySelector("#print-checklist");
+if (printChecklist) {
+  printChecklist.hidden = false;
+  printChecklist.addEventListener("click", () => window.print());
+}

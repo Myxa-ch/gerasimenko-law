@@ -117,6 +117,13 @@ button { cursor: pointer; }
 .service-link p { color: var(--muted); font-size: .9375rem; line-height: 1.5; margin-top: .35rem; }
 .catalog-group { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.5fr); align-items: start; gap: var(--gap); margin-bottom: 1.65rem; }
 .catalog-group > h2 { font-size: clamp(1.5rem, 2.2vw, 2.15rem); }
+.situations { margin-bottom: clamp(1.3rem, 3vw, 2.6rem); padding: clamp(1rem, 2.6vw, 1.8rem); border: 1px solid var(--rule); background: var(--white); }
+.situations ul { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .2rem .9rem; }
+.situations a { color: var(--ochre); min-height: 2.75rem; display: flex; align-items: center; text-underline-offset: .2em; }
+.checklist-actions, .error-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem var(--gap); margin-top: 1.25rem; }
+.checklist section { border-top: 1px solid var(--rule); padding-top: .75rem; }
+.checklist h2 { font-size: var(--h3); }
 .practice-note { color: var(--muted); }
 
 .page-heading { padding-block: clamp(1.55rem, 3.1vw, 3rem); background: var(--warm); border-bottom: 1px solid var(--rule); }
@@ -207,13 +214,13 @@ button { cursor: pointer; }
 }
 @media (max-width: 840px) {
   .home-grid { grid-template-columns: 1fr; }
+  .catalog-group { grid-template-columns: 1fr; gap: .6rem; }
 }
 @media (max-width: 760px) {
   .hero-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); }
   .hero-visual { aspect-ratio: 4 / 5; }
   .home-grid, .editorial-grid, .faq-layout { grid-template-columns: 1fr; }
   .about-portrait { justify-self: start; }
-  .catalog-group { grid-template-columns: 1fr; gap: .6rem; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
@@ -222,6 +229,7 @@ button { cursor: pointer; }
   .site-header .brand-icon { flex-basis: 2.25rem; font-size: 1rem; }
   .site-header .brand-name { font-size: .94rem; }
   .site-header .brand-name small { display: none; }
+  .demo-site .site-header .brand-name small { display: block; font-size: .75rem; }
   .header-book { padding-inline: .55rem; font-size: .875rem; }
   .menu-toggle { padding-inline: .45rem; }
   .menu-toggle span:last-child { position: absolute; height: 1px; width: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
@@ -232,7 +240,7 @@ button { cursor: pointer; }
   .hero h1 { font-size: clamp(2.15rem, 8.9vw, 2.95rem); }
   .hero-visual { width: 100%; max-width: none; aspect-ratio: 2.2; padding: .25rem; }
   .hero-visual:has(.portrait-photo) { aspect-ratio: 1.65; }
-  .facts li { padding-inline: .45rem; }
+  .facts li { padding-inline: .45rem; overflow-wrap: anywhere; }
   .facts strong { font-size: 1.04rem; }
   .facts span { font-size: .875rem; line-height: 1.33; }
   .section-heading { flex-wrap: wrap; }
@@ -272,3 +280,15 @@ dialog { scroll-padding-top: 6.5rem; }
 .draft-result { margin-top: .85rem; padding-top: .35rem; border-top: 1px solid var(--rule); }
 .draft-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .65rem; }
 .draft-status:not(:empty) { margin-top: .65rem; }
+.booking-formats { display: flex; flex-wrap: wrap; gap: .35rem .6rem; margin: 0; padding: 0 0 .15rem; border: 0; }
+.booking-formats legend { font-weight: 650; padding: 0; }
+.dialog-inner .booking-formats label { display: flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin: 0; padding: .35rem .65rem; border: 1px solid var(--rule); cursor: pointer; }
+.booking-formats label:has(input:checked) { background: var(--warm); border-color: #9a703e; }
+.booking-formats input { accent-color: var(--navy); margin: 0; }
+.booking-price { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .6rem; margin-bottom: .75rem; padding: .45rem .6rem; background: var(--warm); }
+@media print {
+  body:has(.preparation-content) :is(.site-header, .site-footer, .breadcrumbs, .skip-link, .checklist-actions) { display: none; }
+  body:has(.preparation-content) { color: #000; background: white; }
+  body:has(.preparation-content) .page-heading { background: white; }
+  .checklist section { break-inside: avoid; }
+}

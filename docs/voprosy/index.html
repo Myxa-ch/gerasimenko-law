@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Частые вопросы — Юридическая практика</title>
   <meta name="description" content="Ответы на вопросы о подготовке к консультации, обращении из другого региона и работе с судебными документами.">
@@ -15,12 +17,12 @@
 
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js')</script>
+  <script src="../assets/boot.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/site.js"></script>
 
 </head>
-<body>
+<body class="demo-site">
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -36,7 +38,8 @@
            <ul aria-label="Услуги практики"><li><a href="../praktika/semejnye-spory/">Семейные споры</a></li><li><a href="../praktika/nasledstvennye-spory/">Наследственные споры</a></li><li><a href="../praktika/zhilishchnye-i-zemelnye-spory/">Жилищные и земельные споры</a></li><li><a href="../praktika/grazhdanskie-dela/">Гражданские дела</a></li><li><a href="../praktika/arbitrazhnye-dela/">Арбитражные дела</a></li><li><a href="../praktika/pomoshch-biznesu/">Юридическая помощь бизнесу</a></li><li><a href="../praktika/yuridicheskie-dokumenty/">Составление юридических документов</a></li></ul>
          </details></div><a href="../stoimost/">Стоимость</a><a href="../kontakty/">Контакты</a></div>
         <div class="mobile-secondary"><a href="../onlayn-konsultatsii/">Онлайн-консультации</a>
-<a href="../voprosy/">Частые вопросы</a></div>
+<a href="../voprosy/">Частые вопросы</a>
+<a href="../podgotovka-k-konsultatsii/">Подготовка к консультации</a></div>
       </nav>
     </div>
   </header>
@@ -50,7 +53,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><a class="brand" href="../"><span class="brand-icon" aria-hidden="true"><i>Ю</i><i>П</i></span><span class="brand-name">Юридическая практика<small>Демонстрационная версия</small></span></a></div>
-      <nav aria-label="Навигация в подвале"><a href="../ob-advokate/">Об адвокате</a><a href="../praktika/">Практика</a><a href="../stoimost/">Стоимость</a><a href="../kontakty/">Контакты</a><a href="../onlayn-konsultatsii/">Онлайн-консультации</a><a href="../voprosy/">Частые вопросы</a></nav>
+      <nav aria-label="Навигация в подвале"><a href="../ob-advokate/">Об адвокате</a><a href="../praktika/">Практика</a><a href="../stoimost/">Стоимость</a><a href="../kontakty/">Контакты</a><a href="../onlayn-konsultatsii/">Онлайн-консультации</a><a href="../voprosy/">Частые вопросы</a><a href="../podgotovka-k-konsultatsii/">Подготовка к консультации</a></nav>
 
     </div>
     <div class="container footer-legal">
@@ -64,7 +67,13 @@
         <h2 id="dialog-title">Демонстрация консультации</h2>
         <button type="button" class="close-dialog" data-close-dialog aria-label="Закрыть">×</button>
       </div>
-      <p class="dialog-help">В демонстрации доступен черновик. Он остаётся в вашем браузере.</p>
+      <p class="dialog-help">В демонстрации доступен локальный черновик обращения.</p>
+      <fieldset class="booking-formats"><legend>Формат консультации</legend>
+        <label><input type="radio" name="format" value="office" checked> В кабинете</label>
+        <label><input type="radio" name="format" value="online"> Дистанционно</label>
+      </fieldset>
+      <p class="field-help" data-booking-format aria-live="polite">Приём в кабинете по предварительной записи.</p>
+      <p class="booking-price"><strong>Первичная консультация</strong><span>По согласованию</span></p>
 
       <details class="draft-panel" id="draft-panel">
         <summary>Подготовить черновик обращения</summary>
